@@ -1806,7 +1806,7 @@ for(const k in ratingCache)if(!okRating(ratingCache[k]))delete ratingCache[k];
 function prefetchStats(){if(!canAuth())return Promise.resolve(null);
  const req=ratingPeriod;prefetching=post('/api/stats',Object.assign({period:req},auth())).then(d=>{if(okRating(d)){cacheRating(req,d);syncRecord(d);return d}return null}).catch(()=>null).finally(()=>{prefetching=null});return prefetching}
 function syncRecord(d){if(!d||!d.personal)return;const sb=d.personal.best||0;
- if(sb>best){best=sb;try{localStorage.setItem('bm_best',best)}catch(e){}}if(score===0)startBest=best;$('best').textContent=best.toLocaleString(LOC);
+ if(sb>best){best=sb;try{localStorage.setItem('bm_best',best)}catch(e){}}if(LV){if(HOLD)HOLD.startBest=Math.max(HOLD.startBest,sb)}else startBest=score===0?best:Math.max(startBest,sb);$('best').textContent=$('hbest').textContent=best.toLocaleString(LOC);
  if((d.personal.bestCombo||0)>pb.combo)pb.combo=d.personal.bestCombo}
 async function loadRating(){const id=++statsReq,list=$('rlist'),init=canAuth();$('hideRow').hidden=!init;
  const cached=ratingCache[ratingPeriod];
